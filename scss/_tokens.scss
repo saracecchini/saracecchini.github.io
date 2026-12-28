@@ -1,0 +1,29 @@
+// Colori, font e misure del sito. Se cambi un valore qui, cambia ovunque.
+
+// Colori (tra parentesi il contrasto sullo sfondo)
+$sfondo: #fafafa;
+$inchiostro: #1c1c1c;     // testo principale (16,3:1)
+$testo: #5e5a54;          // testo secondario (6,6:1)
+$etichetta: #6e6961;      // testi in Geist Mono (5,2:1)
+$bordo-campo: #8a857e;    // bordo dei campi (3,5:1)
+$errore: #b3261e;         // errori del form (6,3:1)
+$lime: #d0fa66;           // chip e focus, mai per il testo su fondo chiaro
+$segnaposto: #e4e0d6;
+$pill: #f5f5f5;
+$linea: rgba(0, 0, 0, 0.08);
+
+// Font
+$font-testo: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+// Raggi
+$raggio-card: 1rem;
+$raggio-immagine: 0.625rem;
+
+// Breakpoint, gli stessi di Bootstrap
+$md: 768px;
+$lg: 992px;
+$xl: 1200px;
+
+// Altezza della barra su mobile
+$altezza-barra: 3.5625rem;

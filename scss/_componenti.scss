@@ -1,0 +1,636 @@
+@use "tokens" as *;
+
+// Pulsanti: partono da .btn di Bootstrap
+.btn {
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.8125rem;
+  --bs-btn-font-size: 0.9375rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-width: 1.5px;
+  --bs-btn-border-radius: 999px;
+
+  &:focus-visible {
+    outline: 2px solid $inchiostro;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px $lime;
+  }
+}
+
+.btn-pieno {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #{$inchiostro};
+  --bs-btn-border-color: #{$inchiostro};
+  --bs-btn-hover-color: #{$inchiostro};
+  --bs-btn-hover-bg: #{$lime};
+  --bs-btn-hover-border-color: #{$inchiostro};
+  --bs-btn-active-color: #{$inchiostro};
+  --bs-btn-active-bg: #{$lime};
+  --bs-btn-active-border-color: #{$inchiostro};
+}
+
+.btn-bordo {
+  --bs-btn-color: #{$inchiostro};
+  --bs-btn-border-color: #{$inchiostro};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$inchiostro};
+  --bs-btn-hover-border-color: #{$inchiostro};
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$inchiostro};
+  --bs-btn-active-border-color: #{$inchiostro};
+}
+
+.btn-lime {
+  --bs-btn-color: #{$inchiostro};
+  --bs-btn-bg: #{$lime};
+  --bs-btn-border-color: #{$lime};
+  --bs-btn-hover-color: #{$inchiostro};
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: #{$inchiostro};
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-border-color: #fff;
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+// Card
+.scheda {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1.5rem;
+  background: $sfondo;
+  border: 1px solid $linea;
+  border-radius: $raggio-card;
+}
+
+.scheda--immagine {
+  padding: 0.75rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  background: $lime;
+  color: $testo;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+
+  &::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: $inchiostro;
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid rgba(28, 28, 28, 0.18);
+    border-radius: 999px;
+    background: $pill;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+}
+
+// Card progetto: tutta la card è cliccabile (.stretched-link di Bootstrap)
+.progetto {
+  gap: 0;
+  padding: 0.75rem;
+  transition: border-color 0.2s ease-out;
+
+  .chip {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &:hover {
+    border-color: $inchiostro;
+
+    .progetto__cerchio {
+      background: $lime;
+      color: $inchiostro;
+    }
+  }
+
+  &:focus-within:has(:focus-visible) {
+    outline: 2px solid $inchiostro;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px $lime;
+  }
+
+  a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+.progetto__immagine {
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: $raggio-immagine;
+  aspect-ratio: 338 / 300;
+}
+
+.progetto__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 0.75rem 0.75rem;
+}
+
+.progetto__nome {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.progetto__cerchio {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: $inchiostro;
+  color: $sfondo;
+  font-size: 1.125rem;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.progetto--grande {
+  .progetto__immagine {
+    aspect-ratio: 1280 / 700;
+  }
+
+  .progetto__nome {
+    @media (min-width: $lg) {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+.progetto__cerchio .freccia {
+  margin: 0;
+}
+
+.strumenti .link {
+  margin-top: auto;
+}
+
+// Elenchi con una linea tra una voce e l'altra
+.voci > li + li {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid $linea;
+}
+
+.voce__titolo {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.fase {
+  display: flex;
+  gap: 1rem;
+
+  .data {
+    padding-top: 0.25rem;
+  }
+
+  .piccolo {
+    margin-top: 0.25rem;
+  }
+}
+
+// Percorso: la linea si riempie mentre la pagina scorre
+.percorso {
+  position: relative;
+  display: grid;
+  gap: 1.375rem;
+
+  li {
+    position: relative;
+    padding-left: 1.625rem;
+
+    // Linea tra un punto e il successivo
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 0.65rem;
+      bottom: -2.05rem;
+      left: 0.25rem;
+      width: 2px;
+      background: $inchiostro;
+      transform-origin: top;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0.35rem;
+      left: 0;
+      width: 0.625rem;
+      height: 0.625rem;
+      border: 1.5px solid $inchiostro;
+      border-radius: 50%;
+      background: $inchiostro;
+    }
+
+    &:first-child::after {
+      background: $lime;
+    }
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes disegna {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+// Solo dove il browser la supporta e se la persona non ha chiesto meno movimento
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .percorso li:not(:last-child)::before {
+      animation: disegna linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+  }
+}
+
+// Libro e canzone
+.libro {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 1rem;
+
+  img {
+    flex: none;
+    align-self: center;
+    width: 5.5rem;
+    border-radius: 0.25rem;
+    transform: rotate(5deg);
+  }
+
+  .piccolo {
+    margin-top: 0.375rem;
+  }
+}
+
+.libro__testo {
+  display: flex;
+  flex-direction: column;
+
+  .voce__titolo {
+    margin-top: 1rem;
+  }
+}
+
+.canzone {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  img {
+    flex: none;
+    width: 5.5rem;
+    border-radius: 0.5rem;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+// CV
+.foto {
+  width: 7rem;
+  margin-bottom: 1.25rem;
+  border-radius: $raggio-card;
+}
+
+.esperienza {
+  display: grid;
+  gap: 0.375rem 1.5rem;
+
+  @media (min-width: $md) {
+    grid-template-columns: 9.5rem 1fr;
+
+    > .data {
+      padding-top: 0.3rem;
+    }
+  }
+}
+
+.esperienza__luogo {
+  margin-top: 0.125rem;
+  color: $testo;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.esperienza__testo {
+  margin-top: 0.375rem;
+  color: $testo;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.personale {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+
+  @media (min-width: $lg) {
+    font-size: 1.1875rem;
+  }
+}
+
+// Caso studio
+.dati-progetto {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.375rem 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+
+  dt {
+    color: $etichetta;
+    font-family: $font-mono;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.punti {
+  display: grid;
+  gap: 1rem 1.5rem;
+
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    color: $testo;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: $md) {
+  .punti--due {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .punti--tre {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.numeri {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  color: $testo;
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: $inchiostro;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(4, 1fr);
+
+    strong {
+      font-size: 1.875rem;
+    }
+  }
+}
+
+.schermata {
+  display: block;
+  width: 100%;
+  border-radius: $raggio-immagine;
+}
+
+.schermata--bordo {
+  border: 1px solid $linea;
+}
+
+.telefoni {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+
+  @media (min-width: $md) {
+    gap: 1.25rem;
+  }
+}
+
+.colore {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.colore__campione {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $raggio-immagine;
+  background: var(--campione);
+}
+
+// Form: parte da .form-control e .form-select di Bootstrap
+.form-label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.form-control,
+.form-select {
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border-color: $bordo-campo;
+  border-radius: $raggio-immagine;
+  background-color: #fff;
+
+  &:focus {
+    border-color: $inchiostro;
+    outline: 1px solid $inchiostro;
+    outline-offset: 0;
+    box-shadow: 0 0 0 5px $lime;
+  }
+
+  // Errori: compaiono solo dopo che la persona ha compilato o inviato
+  &:user-invalid {
+    border-color: $errore;
+    outline: 1px solid $errore;
+
+    ~ .errore {
+      display: block;
+    }
+  }
+}
+
+.aiuto {
+  margin-bottom: 0.5rem;
+  color: $testo;
+  font-size: 0.875rem;
+}
+
+.errore {
+  display: none;
+  margin-top: 0.5rem;
+  color: $errore;
+  font-size: 0.875rem;
+
+  &::before {
+    content: "!";
+    display: inline-grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: 0.5rem;
+    border: 1.5px solid;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+// Blocco finale
+.invito {
+  margin: 0 1.25rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  background: $inchiostro;
+  color: $sfondo;
+
+  h2 {
+    margin-bottom: 2rem;
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  span:not(.freccia) {
+    display: block;
+    color: $lime;
+  }
+
+  .btn:focus-visible {
+    outline-color: $inchiostro;
+    outline-offset: -5px;
+  }
+
+  @media (min-width: $lg) {
+    margin: 0;
+    padding: 4rem 3.5rem;
+
+    h2 {
+      margin-bottom: 3.5rem;
+      font-size: 3.25rem;
+    }
+  }
+}
+
+.piede {
+  padding: 2rem 1.25rem;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin: 0.75rem 0 1.75rem;
+  }
+
+  a {
+    color: $inchiostro;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media (min-width: $lg) {
+    padding: 4.5rem 0 2.5rem;
+
+    ul {
+      column-gap: 2.25rem;
+    }
+  }
+}
+
+// Stampa: utile per salvare il CV in PDF dal browser
+@media print {
+  .barra,
+  .azioni,
+  .invito,
+  .piede {
+    display: none;
+  }
+
+  .scheda {
+    break-inside: avoid;
+  }
+}

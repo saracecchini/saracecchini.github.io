@@ -1,0 +1,88 @@
+@use "tokens" as *;
+
+.occhiello {
+  color: $etichetta;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.titolo {
+  margin-top: 1rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.021em;
+
+  @media (min-width: $lg) {
+    font-size: 2.125rem;
+  }
+}
+
+.titolo__saluto {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: $etichetta;
+  font-size: 1.125rem;
+
+  @media (min-width: $lg) {
+    font-size: 1.25rem;
+  }
+}
+
+.intro {
+  margin-top: 1rem;
+  color: $testo;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+
+  + .intro {
+    margin-top: 0.75rem;
+  }
+}
+
+.frase {
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+
+  @media (min-width: $lg) {
+    font-size: 1.625rem;
+  }
+}
+
+.piccolo {
+  color: $testo;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.data {
+  color: $etichetta;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+}
+
+.link {
+  color: $inchiostro;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+}
+
+// Frecce disegnate in CSS: prendono il colore del testo
+.freccia {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.35em;
+  background: currentColor;
+  vertical-align: -0.06em;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.freccia--fuori {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l8-8M5 4h7v7'/%3E%3C/svg%3E");
+}

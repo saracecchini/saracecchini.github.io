@@ -1,24 +1,11 @@
 {
-  "name": "saracecchini.github.io",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "saracecchini-portfolio",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "css": "sass scss/main.scss css/main.css --no-source-map",
+    "watch": "sass --watch scss/main.scss css/main.css --no-source-map"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/saracecchini/saracecchini.github.io.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/saracecchini/saracecchini.github.io/issues"
-  },
-  "homepage": "https://github.com/saracecchini/saracecchini.github.io#readme",
   "devDependencies": {
-    "sass": "^1.108.2"
+    "sass": "^2.3.0"
   }
 }

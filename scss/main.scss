@@ -1,5 +1,6 @@
-$colore-test: #2c3e50;
-
-body {
-  color: $colore-test;
-}
+// File principale: raccoglie tutti gli altri.
+// Per compilarlo: npm run css (una volta) oppure npm run watch (a ogni salvataggio)
+@use "base";
+@use "layout";
+@use "tipografia";
+@use "componenti";
